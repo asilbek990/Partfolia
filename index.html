@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0a192f" />
+  <title>Erkinov Aslbek | Frontend Developer</title>
+  <meta name="description" content="Erkinov Aslbek - 11-sinf o'quvchisi, Frontend Developer. HTML, CSS, Tailwind, JavaScript, Git, GitHub texnologiyalarini biladi." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#0a192f',
+              light: '#112240',
+              lighter: '#233554',
+            },
+            slate: {
+              DEFAULT: '#8892b0',
+              light: '#a8b2d1',
+              lightest: '#ccd6f6',
+            },
+            teal: '#64ffda',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['Fira Code', 'monospace'],
+          },
+        },
+      },
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { background-color: #0a192f; color: #8892b0; }
+    ::selection { background-color: #64ffda; color: #0a192f; }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #0a192f; }
+    ::-webkit-scrollbar-thumb { background: #233554; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #64ffda; }
+
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .skill-bar {
+      width: 0%;
+      transition: width 1s ease;
+    }
+    .skill-bar.animate {
+      width: var(--level);
+    }
+
+    .nav-scrolled {
+      background-color: rgba(10, 25, 47, 0.9);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 10px 30px -10px rgba(2, 12, 27, 0.7);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased leading-relaxed">
+
+  <!-- ========== NAVBAR ========== -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+    <nav class="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
+      <a href="#" class="font-mono text-lg font-bold text-teal transition-colors hover:text-teal/80">
+        &lt;AE /&gt;
+      </a>
+
+      <!-- Desktop Nav -->
+      <ul class="hidden md:flex items-center gap-8">
+        <li>
+          <a href="#about" class="group flex items-center gap-1 text-sm text-slate transition-colors hover:text-teal">
+            <span class="font-mono text-xs text-teal">01.</span> Men haqimda
+          </a>
+        </li>
+        <li>
+          <a href="#skills" class="group flex items-center gap-1 text-sm text-slate transition-colors hover:text-teal">
+            <span class="font-mono text-xs text-teal">02.</span> Ko'nikmalar
+          </a>
+        </li>
+        <li>
+          <a href="#projects" class="group flex items-center gap-1 text-sm text-slate transition-colors hover:text-teal">
+            <span class="font-mono text-xs text-teal">03.</span> Loyihalar
+          </a>
+        </li>
+        <li>
+          <a href="#contact" class="group flex items-center gap-1 text-sm text-slate transition-colors hover:text-teal">
+            <span class="font-mono text-xs text-teal">04.</span> Bog'lanish
+          </a>
+        </li>
+        <li>
+          <a href="#contact" class="rounded border border-teal px-4 py-2 font-mono text-sm text-teal transition-all hover:bg-teal/10">
+            Resume
+          </a>
+        </li>
+      </ul>
+
+      <!-- Mobile Toggle -->
+      <button id="menuToggle" class="text-teal md:hidden" aria-label="Toggle menu">
+        <svg id="menuIcon" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+        <svg id="closeIcon" class="h-6 w-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </nav>
+
+    <!-- Mobile Nav -->
+    <div id="mobileMenu" class="fixed inset-0 z-40 flex items-center justify-center bg-navy-light/95 backdrop-blur-sm transition-all duration-300 md:hidden pointer-events-none opacity-0">
+      <ul class="flex flex-col items-center gap-8">
+        <li>
+          <a href="#about" class="mobile-link flex flex-col items-center gap-1 text-lg text-slate-lightest transition-colors hover:text-teal">
+            <span class="font-mono text-sm text-teal">01.</span> Men haqimda
+          </a>
+        </li>
+        <li>
+          <a href="#skills" class="mobile-link flex flex-col items-center gap-1 text-lg text-slate-lightest transition-colors hover:text-teal">
+            <span class="font-mono text-sm text-teal">02.</span> Ko'nikmalar
+          </a>
+        </li>
+        <li>
+          <a href="#projects" class="mobile-link flex flex-col items-center gap-1 text-lg text-slate-lightest transition-colors hover:text-teal">
+            <span class="font-mono text-sm text-teal">03.</span> Loyihalar
+          </a>
+        </li>
+        <li>
+          <a href="#contact" class="mobile-link flex flex-col items-center gap-1 text-lg text-slate-lightest transition-colors hover:text-teal">
+            <span class="font-mono text-sm text-teal">04.</span> Bog'lanish
+          </a>
+        </li>
+        <li>
+          <a href="#contact" class="mobile-link rounded border border-teal px-6 py-3 font-mono text-teal transition-all hover:bg-teal/10">
+            Resume
+          </a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- ========== SIDE ELEMENTS (Desktop) ========== -->
+  <div class="fixed bottom-0 left-6 z-40 hidden xl:flex xl:left-10 flex-col items-center gap-6">
+    <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="text-slate transition-all hover:-translate-y-1 hover:text-teal">
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+    </a>
+    <a href="https://t.me/" target="_blank" rel="noopener noreferrer" aria-label="Telegram" class="text-slate transition-all hover:-translate-y-1 hover:text-teal">
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+    </a>
+    <div class="h-24 w-px bg-slate"></div>
+  </div>
+
+  <div class="fixed right-6 bottom-0 z-40 hidden xl:flex xl:right-10 flex-col items-center gap-6">
+    <a href="mailto:erkinovaslbek@gmail.com" class="font-mono text-xs tracking-widest text-slate transition-all hover:-translate-y-1 hover:text-teal" style="writing-mode: vertical-rl;">
+      erkinovaslbek@gmail.com
+    </a>
+    <div class="h-24 w-px bg-slate"></div>
+  </div>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <main>
+
+    <!-- HERO -->
+    <section id="hero" class="flex min-h-screen items-center px-6">
+      <div class="mx-auto max-w-4xl fade-up">
+        <p class="mb-5 font-mono text-sm text-teal md:text-base">Assalomu alaykum, mening ismim</p>
+        <h1 class="text-4xl font-extrabold leading-tight text-slate-lightest sm:text-5xl md:text-7xl">
+          Erkinov Aslbek.
+        </h1>
+        <h2 class="mt-2 text-3xl font-bold leading-tight text-slate sm:text-4xl md:text-6xl">
+          Men web saytlar yarataman.
+        </h2>
+        <p class="mt-6 max-w-xl text-base leading-relaxed text-slate md:text-lg">
+          Men 11-sinf o'quvchisiman va <span class="text-teal">Alxorazmiy Avlodlari</span> loyihasida
+          dasturlash bo'yicha ta'lim olganman. Hozirda frontend texnologiyalari bilan chiroyli va zamonaviy web saytlar yaratish ustida ishlayman.
+        </p>
+        <div class="mt-10 flex flex-wrap gap-4">
+          <a href="#projects" class="rounded border border-teal px-7 py-4 font-mono text-sm text-teal transition-all hover:bg-teal/10">
+            Loyihalarimni ko'ring
+          </a>
+          <a href="#contact" class="rounded bg-teal/10 px-7 py-4 font-mono text-sm text-teal transition-all hover:bg-teal/20">
+            Bog'lanish
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="mx-auto max-w-4xl px-6 py-24 md:py-32">
+      <div class="fade-up">
+        <h2 class="flex items-center gap-3 text-2xl font-bold text-slate-lightest md:text-3xl">
+          <span class="font-mono text-lg text-teal md:text-xl">01.</span>
+          Men haqimda
+          <span class="ml-4 hidden h-px flex-1 bg-navy-lighter sm:block"></span>
+        </h2>
+
+        <div class="mt-8 grid gap-10 md:grid-cols-3">
+          <div class="space-y-4 text-slate md:col-span-2">
+            <p class="leading-relaxed">
+              Assalomu alaykum! Mening ismim Aslbek. Men
+              <span class="text-teal"> Alxorazmiy Avlodlari</span>
+              loyihasida dasturlash bo'yicha ta'lim olganman va hozirda 11-sinf o'quvchisiman.
+            </p>
+            <p class="leading-relaxed">
+              Dasturlash menga yangi dunyoni ochdi. Har bir kod yozganimda, men o'z g'oyalarimni real loyihalarga aylantirishni o'rganmoqdaman. Frontend development sohasida o'z bilimlarimni chuqurlashtirish va professional dasturchi bo'lish mening asosiy maqsadim.
+            </p>
+            <p class="leading-relaxed">Hozirgi kunda men quyidagi texnologiyalar bilan ishlay olaman:</p>
+            <ul class="grid grid-cols-2 gap-2 font-mono text-sm">
+              <li class="flex items-center gap-2"><span class="text-teal">&#9654;</span> HTML5</li>
+              <li class="flex items-center gap-2"><span class="text-teal">&#9654;</span> CSS3</li>
+              <li class="flex items-center gap-2"><span class="text-teal">&#9654;</span> JavaScript (ES6+)</li>
+              <li class="flex items-center gap-2"><span class="text-teal">&#9654;</span> Tailwind CSS</li>
+              <li class="flex items-center gap-2"><span class="text-teal">&#9654;</span> Git & GitHub</li>
+              <li class="flex items-center gap-2"><span class="text-teal">&#9654;</span> Responsive Design</li>
+            </ul>
+          </div>
+
+          <!-- Avatar -->
+          <div class="group relative mx-auto w-full max-w-[250px]">
+            <div class="relative z-10 overflow-hidden rounded bg-teal/20">
+              <div class="flex aspect-square items-center justify-center bg-navy-light">
+                <div class="flex flex-col items-center gap-3">
+                  <div class="flex h-20 w-20 items-center justify-center rounded-full border-2 border-teal bg-teal/10 text-3xl font-bold text-teal">
+                    AE
+                  </div>
+                  <p class="font-mono text-sm text-teal">Erkinov Aslbek</p>
+                </div>
+              </div>
+              <div class="absolute inset-0 bg-teal/10 transition-opacity group-hover:opacity-0"></div>
+            </div>
+            <div class="absolute -right-3 -bottom-3 z-0 h-full w-full rounded border-2 border-teal transition-all group-hover:-right-4 group-hover:-bottom-4"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="mx-auto max-w-4xl px-6 py-24 md:py-32">
+      <div class="fade-up">
+        <h2 class="flex items-center gap-3 text-2xl font-bold text-slate-lightest md:text-3xl">
+          <span class="font-mono text-lg text-teal md:text-xl">02.</span>
+          Ko'nikmalarim
+          <span class="ml-4 hidden h-px flex-1 bg-navy-lighter sm:block"></span>
+        </h2>
+
+        <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+
+          <!-- HTML5 -->
+          <div class="group rounded-lg border border-navy-lighter bg-navy-light p-6 transition-all duration-300 hover:-translate-y-1 hover:border-teal/50 hover:shadow-lg hover:shadow-teal/5">
+            <div class="mb-4 text-slate transition-colors group-hover:text-teal">
+              <svg viewBox="0 0 24 24" class="h-8 w-8 fill-current"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.564-2.438L1.5 0zm7.031 9.75l-.232-2.718 10.059.003.071-.757.534-5.956H5.578l1.328 14.839 5.076 1.733v.007l.035-.012 5.095-1.734.601-6.693H9.536l.115 1.288h6.476l-.336 3.471-2.821.972-2.826-.968-.18-1.974H7.852l.347 3.98 4.784 1.33 4.736-1.332.691-7.565H7.656l.143 1.645h8.924l-.098 1.261z"/></svg>
+            </div>
+            <h3 class="mb-3 font-semibold text-slate-lightest">HTML5</h3>
+            <div class="h-2 w-full overflow-hidden rounded-full bg-navy-lighter">
+              <div class="skill-bar h-full rounded-full bg-teal" style="--level: 90%"></div>
+            </div>
+            <p class="mt-2 text-right font-mono text-xs text-slate">90%</p>
+          </div>
+
+          <!-- CSS3 -->
+          <div class="group rounded-lg border border-navy-lighter bg-navy-light p-6 transition-all duration-300 hover:-translate-y-1 hover:border-teal/50 hover:shadow-lg hover:shadow-teal/5">
+            <div class="mb-4 text-slate transition-colors group-hover:text-teal">
+              <svg viewBox="0 0 24 24" class="h-8 w-8 fill-current"><path d="M1.5 0h21l-1.91 21.563L11.977 24l-8.565-2.438L1.5 0zm17.09 4.413L5.41 4.41l.213 2.622 10.125.002-.255 2.716h-6.64l.24 2.573h6.182l-.366 3.523-2.91.804-2.956-.81-.188-2.11h-2.61l.29 3.855L12 19.002l5.355-1.12.726-9.05-.066-.738.063-4.681z"/></svg>
+            </div>
+            <h3 class="mb-3 font-semibold text-slate-lightest">CSS3</h3>
+            <div class="h-2 w-full overflow-hidden rounded-full bg-navy-lighter">
+              <div class="skill-bar h-full rounded-full bg-teal" style="--level: 85%"></div>
+            </div>
+            <p class="mt-2 text-right font-mono text-xs text-slate">85%</p>
+          </div>
+
+          <!-- JavaScript -->
+          <div class="group rounded-lg border border-navy-lighter bg-navy-light p-6 transition-all duration-300 hover:-translate-y-1 hover:border-teal/50 hover:shadow-lg hover:shadow-teal/5">
+            <div class="mb-4 text-slate transition-colors group-hover:text-teal">
+              <svg viewBox="0 0 24 24" class="h-8 w-8 fill-current"><path d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.056z"/></svg>
+            </div>
+            <h3 class="mb-3 font-semibold text-slate-lightest">JavaScript</h3>
+            <div class="h-2 w-full overflow-hidden rounded-full bg-navy-lighter">
+              <div class="skill-bar h-full rounded-full bg-teal" style="--level: 75%"></div>
+            </div>
+            <p class="mt-2 text-right font-mono text-xs text-slate">75%</p>
+          </div>
+
+          <!-- Tailwind CSS -->
+          <div class="group rounded-lg border border-navy-lighter bg-navy-light p-6 transition-all duration-300 hover:-translate-y-1 hover:border-teal/50 hover:shadow-lg hover:shadow-teal/5">
+            <div class="mb-4 text-slate transition-colors group-hover:text-teal">
+              <svg viewBox="0 0 24 24" class="h-8 w-8 fill-current"><path d="M12.001,4.8c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8c0.913,0.228,1.565,0.89,2.288,1.624 C13.666,10.618,15.027,12,18.001,12c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8c-0.913-0.228-1.565-0.89-2.288-1.624 C16.337,6.182,14.976,4.8,12.001,4.8z M6.001,12c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8 c0.913,0.228,1.565,0.89,2.288,1.624C7.666,17.818,9.027,19.2,12.001,19.2c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8 c-0.913-0.228-1.565-0.89-2.288-1.624C10.337,13.382,8.976,12,6.001,12z"/></svg>
+            </div>
+            <h3 class="mb-3 font-semibold text-slate-lightest">Tailwind CSS</h3>
+            <div class="h-2 w-full overflow-hidden rounded-full bg-navy-lighter">
+              <div class="skill-bar h-full rounded-full bg-teal" style="--level: 80%"></div>
+            </div>
+            <p class="mt-2 text-right font-mono text-xs text-slate">80%</p>
+          </div>
+
+          <!-- Git -->
+          <div class="group rounded-lg border border-navy-lighter bg-navy-light p-6 transition-all duration-300 hover:-translate-y-1 hover:border-teal/50 hover:shadow-lg hover:shadow-teal/5">
+            <div class="mb-4 text-slate transition-colors group-hover:text-teal">
+              <svg viewBox="0 0 24 24" class="h-8 w-8 fill-current"><path d="M23.546 10.93L13.067.452c-.604-.603-1.582-.603-2.188 0L8.708 2.627l2.76 2.76c.645-.215 1.379-.07 1.889.441.516.515.658 1.258.438 1.9l2.66 2.66c.645-.222 1.387-.078 1.9.435.721.72.721 1.884 0 2.604-.72.719-1.886.719-2.605 0-.538-.536-.656-1.337-.354-1.996l-2.48-2.48v6.53c.175.086.34.195.488.343.72.72.72 1.884 0 2.604-.72.719-1.885.719-2.604 0-.72-.72-.72-1.885 0-2.604.177-.178.383-.312.602-.402v-6.594c-.22-.09-.427-.224-.6-.401-.544-.544-.66-1.35-.35-2.002L7.29 3.694.452 10.532c-.603.604-.603 1.584 0 2.188l10.48 10.477c.604.604 1.582.604 2.186 0l10.43-10.43c.605-.603.605-1.582 0-2.186"/></svg>
+            </div>
+            <h3 class="mb-3 font-semibold text-slate-lightest">Git</h3>
+            <div class="h-2 w-full overflow-hidden rounded-full bg-navy-lighter">
+              <div class="skill-bar h-full rounded-full bg-teal" style="--level: 70%"></div>
+            </div>
+            <p class="mt-2 text-right font-mono text-xs text-slate">70%</p>
+          </div>
+
+          <!-- GitHub -->
+          <div class="group rounded-lg border border-navy-lighter bg-navy-light p-6 transition-all duration-300 hover:-translate-y-1 hover:border-teal/50 hover:shadow-lg hover:shadow-teal/5">
+            <div class="mb-4 text-slate transition-colors group-hover:text-teal">
+              <svg viewBox="0 0 24 24" class="h-8 w-8 fill-current"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+            </div>
+            <h3 class="mb-3 font-semibold text-slate-lightest">GitHub</h3>
+            <div class="h-2 w-full overflow-hidden rounded-full bg-navy-lighter">
+              <div class="skill-bar h-full rounded-full bg-teal" style="--level: 70%"></div>
+            </div>
+            <p class="mt-2 text-right font-mono text-xs text-slate">70%</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="mx-auto max-w-4xl px-6 py-24 md:py-32">
+      <div class="fade-up">
+        <h2 class="flex items-center gap-3 text-2xl font-bold text-slate-lightest md:text-3xl">
+          <span class="font-mono text-lg text-teal md:text-xl">03.</span>
+          Loyihalarim
+          <span class="ml-4 hidden h-px flex-1 bg-navy-lighter sm:block"></span>
+        </h2>
+
+        <!-- Featured Project 1 -->
+        <div class="mt-10 space-y-24">
+          <div class="relative grid items-center gap-4 md:grid-cols-12">
+            <div class="relative overflow-hidden rounded-lg md:col-span-7">
+              <div class="flex aspect-video items-center justify-center border border-navy-lighter bg-navy-light">
+                <div class="text-center">
+                  <svg class="mx-auto h-12 w-12 text-teal/40" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12.75V12A2.25 2.25 0 014.5 9.75h15A2.25 2.25 0 0121.75 12v.75m-8.69-6.44l-2.12-2.12a1.5 1.5 0 00-1.061-.44H4.5A2.25 2.25 0 002.25 6v12a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9a2.25 2.25 0 00-2.25-2.25h-5.379a1.5 1.5 0 01-1.06-.44z"/></svg>
+                  <p class="mt-2 font-mono text-sm text-slate">Portfolio Website</p>
+                </div>
+              </div>
+              <div class="absolute inset-0 bg-teal/10 transition-opacity hover:opacity-0"></div>
+            </div>
+            <div class="md:col-span-5 md:text-left">
+              <p class="font-mono text-sm text-teal">Featured Project</p>
+              <h3 class="mt-1 text-xl font-bold text-slate-lightest md:text-2xl">Portfolio Website</h3>
+              <div class="relative z-10 mt-4 rounded-lg bg-navy-light p-5 text-sm leading-relaxed text-slate shadow-xl md:p-6">
+                Shaxsiy portfolio veb-sayt. HTML, CSS va JavaScript yordamida yaratilgan. Responsive dizayn va zamonaviy UI elementlari bilan.
+              </div>
+              <ul class="mt-4 flex flex-wrap gap-3 font-mono text-xs text-slate">
+                <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Tailwind</li>
+              </ul>
+              <div class="mt-3 flex gap-4">
+                <a href="#" aria-label="GitHub" class="text-slate-lightest transition-colors hover:text-teal">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                </a>
+                <a href="#" aria-label="Live" class="text-slate-lightest transition-colors hover:text-teal">
+                  <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Featured Project 2 -->
+          <div class="relative grid items-center gap-4 md:grid-cols-12">
+            <div class="relative overflow-hidden rounded-lg md:col-span-7 md:order-last">
+              <div class="flex aspect-video items-center justify-center border border-navy-lighter bg-navy-light">
+                <div class="text-center">
+                  <svg class="mx-auto h-12 w-12 text-teal/40" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12.75V12A2.25 2.25 0 014.5 9.75h15A2.25 2.25 0 0121.75 12v.75m-8.69-6.44l-2.12-2.12a1.5 1.5 0 00-1.061-.44H4.5A2.25 2.25 0 002.25 6v12a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9a2.25 2.25 0 00-2.25-2.25h-5.379a1.5 1.5 0 01-1.06-.44z"/></svg>
+                  <p class="mt-2 font-mono text-sm text-slate">Landing Page</p>
+                </div>
+              </div>
+              <div class="absolute inset-0 bg-teal/10 transition-opacity hover:opacity-0"></div>
+            </div>
+            <div class="md:col-span-5 md:text-right">
+              <p class="font-mono text-sm text-teal">Featured Project</p>
+              <h3 class="mt-1 text-xl font-bold text-slate-lightest md:text-2xl">Landing Page</h3>
+              <div class="relative z-10 mt-4 rounded-lg bg-navy-light p-5 text-sm leading-relaxed text-slate shadow-xl md:p-6">
+                Startup kompaniya uchun zamonaviy landing page. Tailwind CSS framework yordamida tez va chiroyli dizayn yaratilgan.
+              </div>
+              <ul class="mt-4 flex flex-wrap gap-3 font-mono text-xs text-slate md:justify-end">
+                <li>HTML</li><li>Tailwind CSS</li><li>JavaScript</li>
+              </ul>
+              <div class="mt-3 flex gap-4 md:justify-end">
+                <a href="#" aria-label="GitHub" class="text-slate-lightest transition-colors hover:text-teal">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                </a>
+                <a href="https://asilbek990.github.io/Art-Digital/" target="_blank" aria-label="Live" class="text-slate-lightest transition-colors hover:text-teal">
+                  <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Other Projects -->
+        <h3 class="mt-24 text-center text-xl font-bold text-slate-lightest md:text-2xl">Boshqa loyihalar</h3>
+        <div class="mt-8 grid gap-4 sm:grid-cols-2">
+
+          <div class="group flex flex-col justify-between rounded-lg border border-navy-lighter bg-navy-light p-6 transition-all duration-300 hover:-translate-y-1 hover:border-teal/50">
+            <div>
+              <div class="flex items-center justify-between">
+                <svg class="h-10 w-10 text-teal" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12.75V12A2.25 2.25 0 014.5 9.75h15A2.25 2.25 0 0121.75 12v.75m-8.69-6.44l-2.12-2.12a1.5 1.5 0 00-1.061-.44H4.5A2.25 2.25 0 002.25 6v12a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9a2.25 2.25 0 00-2.25-2.25h-5.379a1.5 1.5 0 01-1.06-.44z"/></svg>
+                <a href="#" aria-label="GitHub" class="text-slate transition-colors hover:text-teal">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                </a>
+              </div>
+              <h4 class="mt-4 text-lg font-semibold text-slate-lightest transition-colors group-hover:text-teal">Calculator App</h4>
+              <p class="mt-2 text-sm leading-relaxed text-slate">JavaScript yordamida yaratilgan kalkulyator dasturi. Asosiy matematik amallarni bajaradi.</p>
+            </div>
+            <ul class="mt-4 flex flex-wrap gap-2 font-mono text-xs text-slate">
+              <li>HTML</li><li>CSS</li><li>JavaScript</li>
+            </ul>
+          </div>
+
+          <div class="group flex flex-col justify-between rounded-lg border border-navy-lighter bg-navy-light p-6 transition-all duration-300 hover:-translate-y-1 hover:border-teal/50">
+            <div>
+              <div class="flex items-center justify-between">
+                <svg class="h-10 w-10 text-teal" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12.75V12A2.25 2.25 0 014.5 9.75h15A2.25 2.25 0 0121.75 12v.75m-8.69-6.44l-2.12-2.12a1.5 1.5 0 00-1.061-.44H4.5A2.25 2.25 0 002.25 6v12a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9a2.25 2.25 0 00-2.25-2.25h-5.379a1.5 1.5 0 01-1.06-.44z"/></svg>
+                <a href="#" aria-label="GitHub" class="text-slate transition-colors hover:text-teal">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                </a>
+              </div>
+              <h4 class="mt-4 text-lg font-semibold text-slate-lightest transition-colors group-hover:text-teal">To-Do List</h4>
+              <p class="mt-2 text-sm leading-relaxed text-slate">Vazifalar ro'yxati dasturi. Vazifa qo'shish, o'chirish va bajarish imkoniyatlari mavjud.</p>
+            </div>
+            <ul class="mt-4 flex flex-wrap gap-2 font-mono text-xs text-slate">
+              <li>HTML</li><li>CSS</li><li>JavaScript</li>
+            </ul>
+          </div>
+
+          <div class="group flex flex-col justify-between rounded-lg border border-navy-lighter bg-navy-light p-6 transition-all duration-300 hover:-translate-y-1 hover:border-teal/50">
+            <div>
+              <div class="flex items-center justify-between">
+                <svg class="h-10 w-10 text-teal" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12.75V12A2.25 2.25 0 014.5 9.75h15A2.25 2.25 0 0121.75 12v.75m-8.69-6.44l-2.12-2.12a1.5 1.5 0 00-1.061-.44H4.5A2.25 2.25 0 002.25 6v12a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9a2.25 2.25 0 00-2.25-2.25h-5.379a1.5 1.5 0 01-1.06-.44z"/></svg>
+                <a href="#" aria-label="GitHub" class="text-slate transition-colors hover:text-teal">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                </a>
+              </div>
+              <h4 class="mt-4 text-lg font-semibold text-slate-lightest transition-colors group-hover:text-teal">Weather App</h4>
+              <p class="mt-2 text-sm leading-relaxed text-slate">Ob-havo haqida ma'lumot beruvchi dastur. API orqali real-time ma'lumotlar oladi.</p>
+            </div>
+            <ul class="mt-4 flex flex-wrap gap-2 font-mono text-xs text-slate">
+              <li>HTML</li><li>CSS</li><li>JavaScript</li><li>API</li>
+            </ul>
+          </div>
+
+          <div class="group flex flex-col justify-between rounded-lg border border-navy-lighter bg-navy-light p-6 transition-all duration-300 hover:-translate-y-1 hover:border-teal/50">
+            <div>
+              <div class="flex items-center justify-between">
+                <svg class="h-10 w-10 text-teal" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12.75V12A2.25 2.25 0 014.5 9.75h15A2.25 2.25 0 0121.75 12v.75m-8.69-6.44l-2.12-2.12a1.5 1.5 0 00-1.061-.44H4.5A2.25 2.25 0 002.25 6v12a2.25 2.25 0 002.25 2.25h15A2.25 2.25 0 0021.75 18V9a2.25 2.25 0 00-2.25-2.25h-5.379a1.5 1.5 0 01-1.06-.44z"/></svg>
+                <a href="#" aria-label="GitHub" class="text-slate transition-colors hover:text-teal">
+                  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                </a>
+              </div>
+              <h4 class="mt-4 text-lg font-semibold text-slate-lightest transition-colors group-hover:text-teal">Quiz Game</h4>
+              <p class="mt-2 text-sm leading-relaxed text-slate">Interaktiv viktorina o'yini. JavaScript yordamida dinamik savollar va natijalar tizimi.</p>
+            </div>
+            <ul class="mt-4 flex flex-wrap gap-2 font-mono text-xs text-slate">
+              <li>HTML</li><li>CSS</li><li>JavaScript</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="mx-auto max-w-2xl px-6 py-24 text-center md:py-32">
+      <div class="fade-up">
+        <p class="font-mono text-sm text-teal">04. Keyingi qadam?</p>
+        <h2 class="mt-4 text-3xl font-bold text-slate-lightest md:text-5xl">Bog'lanish</h2>
+        <p class="mt-6 leading-relaxed text-slate">
+          Hozirda men yangi imkoniyatlar izlayapman. Agar sizda taklif bo'lsa yoki shunchaki salomlashmoqchi bo'lsangiz, menga xabar yuboring. Men albatta javob beraman!
+        </p>
+        <a href="mailto:erkinovaslbek@gmail.com" class="mt-10 inline-flex items-center gap-2 rounded border border-teal px-8 py-4 font-mono text-sm text-teal transition-all hover:bg-teal/10">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+          Xabar yuborish
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="px-6 py-8">
+    <div class="mx-auto flex max-w-6xl flex-col items-center gap-4">
+      <div class="flex items-center gap-6">
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="text-slate transition-all hover:text-teal hover:-translate-y-0.5">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+        </a>
+        <a href="https://t.me/erk1nov_oo9" target="_blank" rel="noopener noreferrer" aria-label="Telegram" class="text-slate transition-all hover:text-teal hover:-translate-y-0.5">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+        </a>
+        <a href="mailto:erkinovaslbek@gmail.com" aria-label="Email" class="text-slate transition-all hover:text-teal hover:-translate-y-0.5">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        </a>
+      </div>
+      <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-slate transition-colors hover:text-teal">
+        Erkinov Aslbek tomonidan yaratilgan
+      </a>
+    </div>
+  </footer>
+
+  <!-- ========== JAVASCRIPT ========== -->
+  <script>
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('nav-scrolled');
+      } else {
+        navbar.classList.remove('nav-scrolled');
+      }
+    });
+
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIcon = document.getElementById('menuIcon');
+    const closeIcon = document.getElementById('closeIcon');
+    let isMenuOpen = false;
+
+    menuToggle.addEventListener('click', () => {
+      isMenuOpen = !isMenuOpen;
+      if (isMenuOpen) {
+        mobileMenu.classList.remove('pointer-events-none', 'opacity-0');
+        mobileMenu.classList.add('pointer-events-auto', 'opacity-100');
+        menuIcon.classList.add('hidden');
+        closeIcon.classList.remove('hidden');
+      } else {
+        mobileMenu.classList.add('pointer-events-none', 'opacity-0');
+        mobileMenu.classList.remove('pointer-events-auto', 'opacity-100');
+        menuIcon.classList.remove('hidden');
+        closeIcon.classList.add('hidden');
+      }
+    });
+
+    // Close mobile menu on link click
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        isMenuOpen = false;
+        mobileMenu.classList.add('pointer-events-none', 'opacity-0');
+        mobileMenu.classList.remove('pointer-events-auto', 'opacity-100');
+        menuIcon.classList.remove('hidden');
+        closeIcon.classList.add('hidden');
+      });
+    });
+
+    // Intersection Observer for fade-up animations
+    const observerOptions = { threshold: 0.15 };
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+
+          // Animate skill bars inside this section
+          const skillBars = entry.target.querySelectorAll('.skill-bar');
+          skillBars.forEach((bar, index) => {
+            setTimeout(() => {
+              bar.classList.add('animate');
+            }, index * 150 + 300);
+          });
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    // Auto-trigger hero animation on load
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        const hero = document.querySelector('#hero .fade-up');
+        if (hero) hero.classList.add('visible');
+      }, 200);
+    });
+  </script>
+</body>
+</html>
